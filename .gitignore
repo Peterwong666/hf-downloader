@@ -1,0 +1,31 @@
+# macOS metadata
+.DS_Store
+._*
+
+# Python caches and build outputs
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local runtime state and secrets
+.hf-downloader/
+.env
+.env.*
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.log
+
+# Local tooling and screenshots
+.trae/
+.screenshots/
