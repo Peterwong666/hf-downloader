@@ -21,6 +21,7 @@ dev = [
 
 [project.scripts]
 hf-downloader = "hf_downloader.cli:main"
+hf-downloader-simple = "hf_downloader.simple_downloader:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -35,6 +36,7 @@ select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]
 markers = [
   "stress: reliability and interruption tests",
   "performance: throughput and resource benchmarks",

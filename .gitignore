@@ -12,13 +12,16 @@ dist/
 .venv/
 venv/
 .pytest_cache/
+.pytest_tmp/
 .ruff_cache/
 .coverage
 .coverage.*
 htmlcov/
 
-# Local runtime state and secrets
+# Local runtime state and downloaded models
 .hf-downloader/
+.hf-cli/
+/models/
 .env
 .env.*
 *.sqlite3

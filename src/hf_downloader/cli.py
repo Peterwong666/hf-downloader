@@ -275,6 +275,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="command", required=True)
+    subparsers.add_parser(
+        "simple",
+        help="启动中文零基础下载向导",
+        allow_abbrev=False,
+    )
 
     proxy_help = (
         "proxy routing (default: auto): auto: environment variables and NO_PROXY, then system settings; "
@@ -404,6 +409,11 @@ def main(
     force_exit: Callable[[int], None] = os._exit,
 ) -> int:
     raw_argv = list(sys.argv[1:] if argv is None else argv)
+    if not raw_argv:
+        # 新手直接运行 hf-downloader 时进入中文向导，而不是只显示“缺少命令”。
+        from .simple_downloader import main as simple_main
+
+        return simple_main()
     env = dict(os.environ if environ is None else environ)
     secrets = _initial_secrets(raw_argv, env)
     context: dict[str, Any] = {"task_id": None, "logger": None}
@@ -413,6 +423,10 @@ def main(
 
     try:
         args = parser.parse_args(raw_argv)
+        if args.command == "simple":
+            from .simple_downloader import main as simple_main
+
+            return simple_main(argv=raw_argv[1:])
         if args.command in {"download", "resume"}:
             writer = EventWriter(format=args.format)
 

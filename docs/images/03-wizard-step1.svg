@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="340" viewBox="0 0 1040 340">
+<title>Step 1 — 粘贴模型链接 / Paste model link</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/></marker><marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/></marker><marker id="arrowA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/></marker></defs>
+<rect width="1040" height="340" fill="#0f172a"/>
+<rect x="0" y="0" width="1040" height="36" fill="#1e2430"/>
+<circle cx="22" cy="18" r="6" fill="#fb7185"/>
+<circle cx="44" cy="18" r="6" fill="#fbbf24"/>
+<circle cx="66" cy="18" r="6" fill="#34d399"/>
+<text x="520.0" y="23" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="13" fill="#94a3b8" font-weight="bold" text-anchor="middle">Step 1 — 粘贴模型链接 / Paste model link</text>
+<rect x="10" y="40" width="1020" height="290" rx="8" fill="#11161f" stroke="#263244"/>
+<text x="28" y="58" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="13" fill="#34d399" font-weight="normal" text-anchor="start">========================================================================</text>
+<text x="28" y="79" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="13" fill="#e2e8f0" font-weight="normal" text-anchor="start">Hugging Face 模型 / 数据集简易下载器</text>
+<text x="28" y="100" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="13" fill="#34d399" font-weight="normal" text-anchor="start">========================================================================</text>
+<text x="28" y="121" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="13" fill="#e2e8f0" font-weight="normal" text-anchor="start">只需两步：① 复制并粘贴模型链接或 ID；② 选择保存位置。</text>
+<text x="28" y="142" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="13" fill="#94a3b8" font-weight="normal" text-anchor="start">粘贴方法：macOS 按 Command+V；Windows/Linux 按 Ctrl+V，然后按回车。</text>
+<text x="28" y="163" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="13" fill="#e2e8f0" font-weight="normal" text-anchor="start">下载中保持窗口打开；按 Ctrl+C 可暂停，之后用相同模型和位置续传。</text>
+<text x="28" y="184" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="13" fill="#34d399" font-weight="normal" text-anchor="start">========================================================================</text>
+<text x="28" y="205" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="13" fill="#e2e8f0" font-weight="normal" text-anchor="start"></text>
+<text x="28" y="226" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="13" fill="#38bdf8" font-weight="normal" text-anchor="start">第 1 步 / 共 2 步：粘贴模型链接、org/model 或 hf download 命令</text>
+<text x="28" y="247" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="13" fill="#e2e8f0" font-weight="normal" text-anchor="start">示例：https://huggingface.co/org/model 或 org/model</text>
+<text x="28" y="268" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="13" fill="#e2e8f0" font-weight="normal" text-anchor="start">模型内容 &gt; https://huggingface.co/org/demo-model/tree/main</text>
+<text x="28" y="289" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="13" fill="#e2e8f0" font-weight="normal" text-anchor="start">已识别：org/demo-model（模型）</text>
+</svg>

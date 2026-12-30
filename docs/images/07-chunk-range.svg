@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="450" viewBox="0 0 1120 450">
+<title>16 MiB chunking and HTTP Range resume</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/></marker><marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/></marker><marker id="arrowA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/></marker></defs>
+<rect width="1120" height="450" fill="#0f172a"/>
+<text x="34" y="40" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#e2e8f0" font-weight="bold" text-anchor="start">16 MiB 分块、HTTP 206 Range 与断点续传原理</text>
+<text x="34" y="66" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#94a3b8" font-weight="normal" text-anchor="start">每个文件按固定 16 MiB 切分为 chunk；所有文件共享全局连接预算（默认 8，范围 1–16）。</text>
+<text x="40" y="112" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#38bdf8" font-weight="bold" text-anchor="start">远端文件 expected_size = 55 MiB</text>
+<rect x="40" y="126" width="230" height="56" rx="6" fill="#34d399" fill-opacity="0.18" stroke="#34d399" stroke-width="1.5"/>
+<text x="54" y="150" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#34d399" font-weight="bold" text-anchor="start">chunk #0</text>
+<text x="54" y="170" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">0–15 MiB</text>
+<rect x="280" y="126" width="230" height="56" rx="6" fill="#34d399" fill-opacity="0.18" stroke="#34d399" stroke-width="1.5"/>
+<text x="294" y="150" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#34d399" font-weight="bold" text-anchor="start">chunk #1</text>
+<text x="294" y="170" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">16–31 MiB</text>
+<rect x="520" y="126" width="230" height="56" rx="6" fill="#fbbf24" fill-opacity="0.18" stroke="#fbbf24" stroke-width="1.5"/>
+<text x="534" y="150" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#fbbf24" font-weight="bold" text-anchor="start">chunk #2</text>
+<text x="534" y="170" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">32–47 MiB</text>
+<rect x="760" y="126" width="230" height="56" rx="6" fill="#94a3b8" fill-opacity="0.18" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="774" y="150" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" fill="#94a3b8" font-weight="bold" text-anchor="start">chunk #3</text>
+<text x="774" y="170" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">48–54 MiB</text>
+<line x1="155" y1="182" x2="155" y2="224" stroke="#34d399" stroke-width="2" marker-end="url(#arrowG)"/>
+<rect x="129.0" y="181.0" width="52.0" height="20" rx="4" fill="#0f172a"/>
+<text x="155.0" y="195.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#34d399" font-weight="bold" text-anchor="middle">已提交</text>
+<line x1="395" y1="182" x2="395" y2="224" stroke="#34d399" stroke-width="2" marker-end="url(#arrowG)"/>
+<rect x="369.0" y="181.0" width="52.0" height="20" rx="4" fill="#0f172a"/>
+<text x="395.0" y="195.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#34d399" font-weight="bold" text-anchor="middle">已提交</text>
+<line x1="635" y1="182" x2="635" y2="224" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrowA)"/>
+<rect x="609.0" y="181.0" width="52.0" height="20" rx="4" fill="#0f172a"/>
+<text x="635.0" y="195.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#fbbf24" font-weight="bold" text-anchor="middle">待续传</text>
+<line x1="875" y1="182" x2="875" y2="224" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="849.0" y="181.0" width="52.0" height="20" rx="4" fill="#0f172a"/>
+<text x="875.0" y="195.0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#94a3b8" font-weight="bold" text-anchor="middle">待下载</text>
+<rect x="40" y="224" width="560" height="86" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+<rect x="40" y="224" width="560" height="32" rx="10" fill="#34d399" fill-opacity="0.12"/>
+<text x="54" y="245" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#34d399" font-weight="bold" text-anchor="start">本地 .part 文件（随机偏移写入）</text>
+<text x="54" y="274" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">pwrite(offset = chunk_index × 16 MiB, data) → fsync</text>
+<text x="54" y="292" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">完成后在 SQLite 事务中 commit_chunk(file_id, chunk_index, length)</text>
+<rect x="632" y="224" width="448" height="86" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+<rect x="632" y="224" width="448" height="32" rx="10" fill="#fbbf24" fill-opacity="0.12"/>
+<text x="646" y="245" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#fbbf24" font-weight="bold" text-anchor="start">HTTP Range 请求</text>
+<text x="646" y="274" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">GET ...  Header: Range: bytes=33554432-50331647</text>
+<text x="646" y="292" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">响应 206 + Content-Range 必须与请求起点/终点/total 一致</text>
+<rect x="40" y="340" width="1040" height="88" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="1.5"/>
+<rect x="40" y="340" width="1040" height="32" rx="10" fill="#a78bfa" fill-opacity="0.12"/>
+<text x="54" y="361" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#a78bfa" font-weight="bold" text-anchor="start">关键降级与保护规则</text>
+<text x="54" y="390" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">offset=0 时允许 200 全量顺序响应（标记 range_unsupported）；非零偏移收到 200 必须拒绝，避免把错误正文写到错误位置。</text>
+<text x="54" y="408" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">416 / 异常 Content-Range → CONTENT_RANGE_INVALID（退出 6）；未知大小文件使用单顺序流，不伪造 chunk 总数或百分比。</text>
+</svg>

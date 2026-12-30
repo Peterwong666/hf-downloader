@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="470" viewBox="0 0 1120 470">
+<title>Verification and no-replace atomic publish</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/></marker><marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/></marker><marker id="arrowA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/></marker></defs>
+<rect width="1120" height="470" fill="#0f172a"/>
+<text x="34" y="40" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#e2e8f0" font-weight="bold" text-anchor="start">完整性校验与安全发布流程</text>
+<rect x="40" y="84" width="230" height="100" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+<rect x="40" y="84" width="230" height="32" rx="10" fill="#38bdf8" fill-opacity="0.12"/>
+<text x="54" y="105" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#38bdf8" font-weight="bold" text-anchor="start">1. 临时分片 .part</text>
+<text x="54" y="134" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">任务专属目录：</text>
+<text x="54" y="152" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">.hf-downloader/parts/&lt;TASK_ID&gt;/</text>
+<text x="54" y="170" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">所有 chunk 已 commit</text>
+<line x1="270" y1="134" x2="310" y2="134" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="310" y="84" width="250" height="100" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="1.5"/>
+<rect x="310" y="84" width="250" height="32" rx="10" fill="#a78bfa" fill-opacity="0.12"/>
+<text x="324" y="105" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#a78bfa" font-weight="bold" text-anchor="start">2. 顺序读取并校验</text>
+<text x="324" y="134" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">实际字节数 == expected_size</text>
+<text x="324" y="152" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">SHA256（LFS）或 Git blob SHA1</text>
+<text x="324" y="170" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">无摘要 → 仅大小校验</text>
+<line x1="560" y1="134" x2="600" y2="134" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="600" y="84" width="250" height="100" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+<rect x="600" y="84" width="250" height="32" rx="10" fill="#34d399" fill-opacity="0.12"/>
+<text x="614" y="105" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#34d399" font-weight="bold" text-anchor="start">3. no-replace 原子发布</text>
+<text x="614" y="134" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">Linux renameat2(NOREPLACE)</text>
+<text x="614" y="152" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">macOS renamex_np / link+unlink</text>
+<text x="614" y="170" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">确认正式路径无冲突</text>
+<line x1="850" y1="134" x2="890" y2="134" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="890" y="84" width="190" height="100" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+<rect x="890" y="84" width="190" height="32" rx="10" fill="#34d399" fill-opacity="0.12"/>
+<text x="904" y="105" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#34d399" font-weight="bold" text-anchor="start">4. 正式文件</text>
+<text x="904" y="134" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">更新文件/任务状态</text>
+<text x="904" y="152" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">发出 completed 事件</text>
+<text x="904" y="170" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">退出码 0</text>
+<rect x="40" y="236" width="500" height="100" rx="10" fill="#1e293b" stroke="#fb7185" stroke-width="1.5"/>
+<rect x="40" y="236" width="500" height="32" rx="10" fill="#fb7185" fill-opacity="0.12"/>
+<text x="54" y="257" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#fb7185" font-weight="bold" text-anchor="start">冲突处理 FINAL_FILE_CONFLICT（退出 4/6）</text>
+<text x="54" y="286" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">已有正式文件不被静默覆盖；大小或摘要不符时报告冲突。</text>
+<text x="54" y="304" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">需人工移走/删除冲突文件后再继续，绝不以复制覆盖降级。</text>
+<rect x="580" y="236" width="500" height="100" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+<rect x="580" y="236" width="500" height="32" rx="10" fill="#fbbf24" fill-opacity="0.12"/>
+<text x="594" y="257" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#fbbf24" font-weight="bold" text-anchor="start">下载内容校验失败 CHECKSUM_MISMATCH（退出 6）</text>
+<text x="594" y="286" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">清除该文件全部 chunk 状态并重算 bytes_committed；</text>
+<text x="594" y="304" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">同一文件每次运行最多自动重下 1 次，再次失败则停止。</text>
+<rect x="40" y="366" width="1040" height="80" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+<rect x="40" y="366" width="1040" height="32" rx="10" fill="#38bdf8" fill-opacity="0.12"/>
+<text x="54" y="387" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#38bdf8" font-weight="bold" text-anchor="start">verify 模式差异</text>
+<text x="54" y="416" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">auto：信任已完成任务的验证记录，校验新完成文件  |  full：重新读取已有正式文件并比对可用摘要  |  size：只核对已知大小（降低内容保证级别）</text>
+</svg>

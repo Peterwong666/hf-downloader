@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560">
+<title>Credential, proxy and logging security boundary</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/></marker><marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/></marker><marker id="arrowA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/></marker></defs>
+<rect width="1120" height="560" fill="#0f172a"/>
+<text x="34" y="40" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#e2e8f0" font-weight="bold" text-anchor="start">来源信任、代理路由与凭据安全边界</text>
+<rect x="40" y="76" width="510" height="190" rx="10" fill="#1e293b" stroke="#a78bfa" stroke-width="1.5"/>
+<rect x="40" y="76" width="510" height="32" rx="10" fill="#a78bfa" fill-opacity="0.12"/>
+<text x="54" y="97" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#a78bfa" font-weight="bold" text-anchor="start">来源认证策略 sources.py</text>
+<text x="54" y="126" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">official        → 允许 HF_TOKEN / hf auth login</text>
+<text x="54" y="144" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">hf-endpoint     → 默认匿名（HF_ENDPOINT 自定义）</text>
+<text x="54" y="162" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">public_mirror   → 固定匿名，绝不发送 token</text>
+<text x="54" y="180" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">explicit_trusted→ 仅用户显式配置才发送凭据</text>
+<text x="54" y="198" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">跨域重定向      → 剥离 Authorization；不持久化 Cookie</text>
+<rect x="580" y="76" width="500" height="190" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+<rect x="580" y="76" width="500" height="32" rx="10" fill="#38bdf8" fill-opacity="0.12"/>
+<text x="594" y="97" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#38bdf8" font-weight="bold" text-anchor="start">代理优先级 proxy.py</text>
+<text x="594" y="126" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">1. --proxy URL / none / system（显式最高）</text>
+<text x="594" y="144" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">2. HTTP_PROXY / HTTPS_PROXY / ALL_PROXY</text>
+<text x="594" y="162" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">3. NO_PROXY 命中 → direct</text>
+<text x="594" y="180" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">4. 系统代理设置；否则直连</text>
+<text x="594" y="198" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">日志只保留协议、主机、端口；用户名与密码脱敏</text>
+<line x1="295" y1="266" x2="295" y2="306" stroke="#34d399" stroke-width="2" marker-end="url(#arrowG)"/>
+<line x1="830" y1="266" x2="830" y2="306" stroke="#34d399" stroke-width="2" marker-end="url(#arrowG)"/>
+<rect x="40" y="306" width="1040" height="118" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+<rect x="40" y="306" width="1040" height="32" rx="10" fill="#34d399" fill-opacity="0.12"/>
+<text x="54" y="327" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#34d399" font-weight="bold" text-anchor="start">日志与输出脱敏 logging_setup.py / cli.py</text>
+<text x="54" y="356" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">正则脱敏：hf_ 令牌、Authorization、Cookie、URL userinfo、签名查询参数（sig/signature/token/credential...）。</text>
+<text x="54" y="374" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">运行时 _SecretFilter：把 --token / HF_TOKEN / --token-env 的实际值替换为 [REDACTED]；错误提示与 JSON 事件同样脱敏。</text>
+<text x="54" y="392" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">JSON 轮转日志默认单文件 10 MiB、保留 5 份、权限收紧；默认不向任何远程分析服务上报。</text>
+<rect x="40" y="454" width="1040" height="80" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+<rect x="40" y="454" width="1040" height="32" rx="10" fill="#fbbf24" fill-opacity="0.12"/>
+<text x="54" y="475" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#fbbf24" font-weight="bold" text-anchor="start">简易模式额外隔离</text>
+<text x="54" y="504" font-family="Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace" font-size="11" fill="#e2e8f0" font-weight="normal" text-anchor="start">镜像端点下强制 HF_HUB_DISABLE_IMPLICIT_TOKEN=1，并移除 HF_TOKEN / HUGGING_FACE_HUB_TOKEN；gated/私有模型须使用官方源并在网页接受许可。</text>
+</svg>

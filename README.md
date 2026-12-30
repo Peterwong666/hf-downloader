@@ -2,6 +2,35 @@
 
 可靠、可恢复的 Hugging Face model/dataset 下载命令行工具，支持 SQLite 任务状态、Range 分块、来源故障转移、代理、校验和安全发布文件。
 
+## 只想下载模型？看这里（新手推荐）
+
+不需要记命令。先安装 Python 3.11+，然后：
+
+- **macOS**：在 Finder 中双击 `download_model.command`；也可以在终端运行：
+
+  ```bash
+  python3 download_model.py
+  ```
+
+- **Windows**：双击 `download_model.bat`，或在项目目录运行 `python download_model.py`。
+
+如果 macOS 双击 `.command` 时提示权限不足，直接在项目目录运行 `python3 download_model.py` 即可，不需要使用 `sudo`。
+
+启动后按中文提示操作：复制模型链接或 `org/model` → 粘贴并回车 → 选择保存文件夹 → 确认空间和下载。程序会自动尝试官方源/镜像、检查磁盘、显示进度，并在中断后支持续传。首次找不到官方 `hf` 工具时，可按提示安装到项目内的独立环境。
+
+查看完整图文说明：[SIMPLE_DOWNLOAD_GUIDE.md](SIMPLE_DOWNLOAD_GUIDE.md)。
+
+### 详细操作说明与原理说明（中英文 · 含图片）
+
+| 语言 | 操作说明（含终端截图与分步操作） | 原理说明（架构 / 算法 / 安全） |
+|---|---|---|
+| 中文（默认） | [docs/OPERATION_GUIDE.md](docs/OPERATION_GUIDE.md) | [docs/PRINCIPLES.md](docs/PRINCIPLES.md) |
+| English | [docs/OPERATION_GUIDE_EN.md](docs/OPERATION_GUIDE_EN.md) | [docs/PRINCIPLES_EN.md](docs/PRINCIPLES_EN.md) |
+
+文档索引与全部图片见 [docs/README.md](docs/README.md)。
+
+已经熟悉命令行、需要 SQLite 任务管理和精细来源/代理控制时，再使用下面的 `hf-downloader download` 高级命令。直接运行 `hf-downloader` 不带参数也会进入中文向导。
+
 > 当前版本为 `0.1.0`。本地自动化、回环 HTTP 和故障注入测试已覆盖主要功能；真实公网、gated 仓库、部分物理文件系统和 Windows/Linux 真机尚未完成验收。详见 [验收实测报告](04-acceptance-report.md)。
 
 ## 特性
@@ -224,6 +253,8 @@ hf-downloader download org/model \
 `--token TOKEN` 可用，但可能进入 shell 历史或进程列表，建议优先使用 `--token-env`。日志会对 token、Authorization、Cookie、签名查询参数等敏感信息做脱敏。
 
 真实 gated 仓库还要求当前账号已接受对应仓库的许可；程序无法代替用户完成网页端授权。
+
+简易下载模式使用 `hf-mirror.com` 等非官方镜像时不会发送本机 HF token，因此 gated/私有模型应改用可访问的官方 `huggingface.co` 源，并确认账号已接受许可。遇到 `requires approval` 时反复重试不会改变权限状态。
 
 ## 代理
 

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="700" viewBox="0 0 1120 700">
+<title>Strict mode download sequence</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#38bdf8"/></marker><marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/></marker><marker id="arrowA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#fbbf24"/></marker></defs>
+<rect width="1120" height="700" fill="#0f172a"/>
+<text x="34" y="40" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" fill="#e2e8f0" font-weight="bold" text-anchor="start">严格模式主流程时序 / Download Sequence</text>
+<rect x="18" y="66" width="104" height="38" rx="8" fill="#253449" stroke="#334155"/>
+<text x="70" y="90" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#38bdf8" font-weight="bold" text-anchor="middle">用户</text>
+<line x1="70" y1="104" x2="70" y2="660" stroke="#334155" stroke-dasharray="4 5"/>
+<rect x="158" y="66" width="104" height="38" rx="8" fill="#253449" stroke="#334155"/>
+<text x="210" y="90" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#38bdf8" font-weight="bold" text-anchor="middle">CLI</text>
+<line x1="210" y1="104" x2="210" y2="660" stroke="#334155" stroke-dasharray="4 5"/>
+<rect x="293" y="66" width="104" height="38" rx="8" fill="#253449" stroke="#334155"/>
+<text x="345" y="90" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#38bdf8" font-weight="bold" text-anchor="middle">协调器</text>
+<line x1="345" y1="104" x2="345" y2="660" stroke="#334155" stroke-dasharray="4 5"/>
+<rect x="438" y="66" width="104" height="38" rx="8" fill="#253449" stroke="#334155"/>
+<text x="490" y="90" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#38bdf8" font-weight="bold" text-anchor="middle">元数据</text>
+<line x1="490" y1="104" x2="490" y2="660" stroke="#334155" stroke-dasharray="4 5"/>
+<rect x="583" y="66" width="104" height="38" rx="8" fill="#253449" stroke="#334155"/>
+<text x="635" y="90" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#38bdf8" font-weight="bold" text-anchor="middle">预检/来源</text>
+<line x1="635" y1="104" x2="635" y2="660" stroke="#334155" stroke-dasharray="4 5"/>
+<rect x="728" y="66" width="104" height="38" rx="8" fill="#253449" stroke="#334155"/>
+<text x="780" y="90" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#38bdf8" font-weight="bold" text-anchor="middle">调度器</text>
+<line x1="780" y1="104" x2="780" y2="660" stroke="#334155" stroke-dasharray="4 5"/>
+<rect x="873" y="66" width="104" height="38" rx="8" fill="#253449" stroke="#334155"/>
+<text x="925" y="90" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#38bdf8" font-weight="bold" text-anchor="middle">HTTP/文件</text>
+<line x1="925" y1="104" x2="925" y2="660" stroke="#334155" stroke-dasharray="4 5"/>
+<rect x="1008" y="66" width="104" height="38" rx="8" fill="#253449" stroke="#334155"/>
+<text x="1060" y="90" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#38bdf8" font-weight="bold" text-anchor="middle">状态库</text>
+<line x1="1060" y1="104" x2="1060" y2="660" stroke="#334155" stroke-dasharray="4 5"/>
+<line x1="70" y1="140" x2="210" y2="140" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="140.0" y="133" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#e2e8f0" font-weight="normal" text-anchor="middle">download / resume</text>
+<line x1="210" y1="175" x2="345" y2="175" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="277.5" y="168" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#e2e8f0" font-weight="normal" text-anchor="middle">构建任务请求</text>
+<line x1="345" y1="210" x2="490" y2="210" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="417.5" y="203" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#e2e8f0" font-weight="normal" text-anchor="middle">固定 commit、取 manifest</text>
+<line x1="490" y1="240" x2="345" y2="240" stroke="#34d399" stroke-width="2" marker-end="url(#arrowG)"/>
+<text x="417.5" y="233" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#e2e8f0" font-weight="normal" text-anchor="middle">文件大小、SHA256 / blob SHA1</text>
+<line x1="345" y1="275" x2="635" y2="275" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="490.0" y="268" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#e2e8f0" font-weight="normal" text-anchor="middle">磁盘空间、路径、代理与来源</text>
+<line x1="345" y1="310" x2="1060" y2="310" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="702.5" y="303" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#e2e8f0" font-weight="normal" text-anchor="middle">创建/复用任务、取 TaskLock</text>
+<line x1="345" y1="345" x2="780" y2="345" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="562.5" y="338" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#e2e8f0" font-weight="normal" text-anchor="middle">启动全局 1–16 连接调度</text>
+<line x1="780" y1="380" x2="925" y2="380" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="852.5" y="373" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#e2e8f0" font-weight="normal" text-anchor="middle">领取 16 MiB chunk → HTTP 206</text>
+<line x1="925" y1="415" x2="1060" y2="415" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="992.5" y="408" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#e2e8f0" font-weight="normal" text-anchor="middle">写 .part → commit_chunk 事务</text>
+<line x1="780" y1="450" x2="635" y2="450" stroke="#34d399" stroke-width="2" marker-end="url(#arrowG)"/>
+<text x="707.5" y="443" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#e2e8f0" font-weight="normal" text-anchor="middle">上报速度 / 低速 / 失败 → 冷却换源</text>
+<line x1="345" y1="495" x2="925" y2="495" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="635.0" y="488" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#e2e8f0" font-weight="normal" text-anchor="middle">校验大小与摘要 → no-replace 发布</text>
+<line x1="345" y1="530" x2="1060" y2="530" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="702.5" y="523" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#e2e8f0" font-weight="normal" text-anchor="middle">更新文件与任务状态 → 释放锁</text>
+<line x1="345" y1="570" x2="210" y2="570" stroke="#34d399" stroke-width="2" marker-end="url(#arrowG)"/>
+<text x="277.5" y="563" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#e2e8f0" font-weight="normal" text-anchor="middle">completed 事件 + 退出码 0</text>
+<line x1="210" y1="610" x2="70" y2="610" stroke="#34d399" stroke-width="2" marker-end="url(#arrowG)"/>
+<text x="140.0" y="603" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10" fill="#e2e8f0" font-weight="normal" text-anchor="middle">JSON / human / plain 结果</text>
+<text x="34" y="680" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#94a3b8" font-weight="normal" text-anchor="start">异常路径：预检失败 → 退出 2/3/4；网络耗尽 → 退出 5；一致性冲突 → 退出 6；Ctrl+C → 退出 130 并保留已提交分块。</text>
+</svg>
